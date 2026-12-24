@@ -17,7 +17,9 @@ export function PostBody({ body }: { body: string }) {
   return (
     <div className="post-body text-[15.5px] leading-[1.9] text-ink-700 sm:text-base">
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        // remark-gfm 은 기본값(singleTilde: true)에서 한 줄에 ~가 두 번 있으면 그 사이를 취소선(<del>)으로 바꾼다.
+        // "월~금 09:00~19:00" 같은 운영시간·나이 범위(5~6세) 표기가 깨지지 않도록 singleTilde 를 끈다.
+        remarkPlugins={[[remarkGfm, { singleTilde: false }]]}
         components={{
           h2: ({ children }) => (
             <h2 className="mb-3 mt-10 scroll-mt-24 text-[21px] font-bold leading-snug tracking-tight text-ink-900 sm:text-[23px]">

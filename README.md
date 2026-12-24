@@ -103,14 +103,14 @@ python3 scripts/make-og.py [한글폰트.ttf] [배경사진.jpg]
 
 ### 1단계 — GitHub 저장소 연결
 
-이 저장소는 GitHub `audifox1-ops/maljaramteo-web` (public)에 올라가 있습니다.
-새로 만든 상태라면 [github.com/audifox1-ops/maljaramteo-web](https://github.com/audifox1-ops/maljaramteo-web) 이 보이는지만 확인해 주세요.
+이 저장소는 GitHub `audifox1-ops/maljaramplace` (public)에 올라가 있습니다.
+새로 만든 상태라면 [github.com/audifox1-ops/maljaramplace](https://github.com/audifox1-ops/maljaramplace) 이 보이는지만 확인해 주세요.
 
 ### 2단계 — Vercel 에서 Import
 
-1. [vercel.com/new](https://vercel.com/new) → **Import Git Repository** → `audifox1-ops/maljaramteo-web` 선택
+1. [vercel.com/new](https://vercel.com/new) → **Import Git Repository** → `audifox1-ops/maljaramplace` 선택
 2. Framework Preset 은 **Next.js** 로 자동 인식됩니다. 빌드 명령(`next build`)·출력 설정은 그대로 두고 **Deploy** 클릭
-3. 배포가 끝나면 `https://<프로젝트명>.vercel.app` 주소가 생깁니다.
+3. 배포가 끝나면 `https://<프로젝트명>.vercel.app` 주소가 생깁니다. 이름을 바꾸지 않고 Deploy 하면 `https://maljaramplace.vercel.app` 이며, 기본값(`FALLBACK_SITE_URL`)도 이 주소로 맞춰 두었습니다.
 
 ### 배포 후 꼭 할 일 — 사이트 주소(환경변수) 설정
 
@@ -125,7 +125,7 @@ canonical·`og:image`·`sitemap.xml`·`robots.txt`·JSON-LD 주소가 모두 이
 1. Vercel 프로젝트 → **Settings → Domains → Add** → 사용할 도메인 입력
 2. 안내에 따라 도메인 등록기관에서 DNS 레코드 추가 (`A` 또는 `CNAME`)
 3. 연결 후 `NEXT_PUBLIC_SITE_URL` 도 `https://그-도메인` 으로 바꾸고 Redeploy
-4. `public/llms.txt` 의 홈페이지·칼럼 링크 두 곳(`https://maljaramteo-web.vercel.app/...`)도 같은 도메인으로 바꿔 주세요.
+4. `public/llms.txt` 의 홈페이지·칼럼 링크 세 곳(`https://maljaramplace.vercel.app/...`)도 같은 도메인으로 바꿔 주세요.
 
 ---
 

@@ -27,7 +27,7 @@ export const SITE_KEYWORDS = [
 ];
 
 /** 배포 도메인 기본값. Vercel 배포 후 NEXT_PUBLIC_SITE_URL 로 바꾼다. */
-export const FALLBACK_SITE_URL = 'https://maljaramteo-web.vercel.app';
+export const FALLBACK_SITE_URL = 'https://maljaramplace.vercel.app';
 
 /** canonical·sitemap·robots 주소의 기준이 되는 origin */
 export function siteOrigin(): string {

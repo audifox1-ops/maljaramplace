@@ -1,0 +1,122 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import robots from '../app/robots';
+import sitemap from '../app/sitemap';
+import { getAllPosts, getPostBySlug, getPostSlugs } from '../lib/blog';
+import { articleJsonLd, faqPageJsonLd, localBusinessJsonLd, serializeJsonLd } from '../lib/seo/jsonld';
+import { siteOrigin } from '../lib/seo/site';
+import { FAQ, HOURS, INSTITUTION } from '../lib/site';
+
+const ROOT = process.cwd();
+
+describe('robots.txt', () => {
+  it('전체 크롤러와 AI 크롤러 7종을 명시 허용하고 sitemap 을 지정한다', () => {
+    const r = robots();
+    const rules = Array.isArray(r.rules) ? r.rules : [r.rules];
+    const agents = rules.flatMap((rule) => (Array.isArray(rule.userAgent) ? rule.userAgent : [rule.userAgent]));
+    for (const bot of [
+      '*',
+      'GPTBot',
+      'OAI-SearchBot',
+      'ClaudeBot',
+      'Claude-SearchBot',
+      'PerplexityBot',
+      'Google-Extended',
+      'Applebot-Extended',
+    ]) {
+      expect(agents).toContain(bot);
+    }
+    for (const rule of rules) expect(rule.allow).toBe('/');
+    expect(r.sitemap).toBe(`${siteOrigin()}/sitemap.xml`);
+  });
+});
+
+describe('sitemap.xml', () => {
+  it('홈·/blog·발행된 글 2편을 절대 URL 로 담는다', () => {
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls).toEqual([
+      `${siteOrigin()}/`,
+      `${siteOrigin()}/blog`,
+      `${siteOrigin()}/blog/winter-vacation-elementary-prep`,
+      `${siteOrigin()}/blog/language-and-emotion-peers`,
+    ]);
+  });
+});
+
+describe('JSON-LD 구조화 데이터', () => {
+  it('LocalBusiness 가 주소·전화·운영시간·프로그램 4개를 담는다', () => {
+    const org = localBusinessJsonLd();
+    expect(org['@type']).toEqual(['LocalBusiness', 'EducationalOrganization']);
+    expect(org.telephone).toBe('051-791-0512');
+    expect(org.address.streetAddress).toBe('금강로 27, 2층');
+    expect(org.openingHoursSpecification).toHaveLength(2);
+    expect(org.hasOfferCatalog.itemListElement).toHaveLength(4);
+    expect(org['@id']).toBe(`${siteOrigin()}/#organization`);
+  });
+
+  it('FAQPage 가 화면 FAQ 6문항과 같은 질문·답변을 쓴다', () => {
+    const faq = faqPageJsonLd(FAQ);
+    expect(FAQ).toHaveLength(6);
+    expect(faq.mainEntity).toHaveLength(6);
+    expect(faq.mainEntity[0].name).toBe(FAQ[0].question);
+    expect(faq.mainEntity[5].acceptedAnswer.text).toBe(FAQ[5].answer);
+  });
+
+  it('Article 이 글 제목·날짜·대표 이미지·발행자를 담는다', () => {
+    const post = getPostBySlug('winter-vacation-elementary-prep');
+    expect(post).not.toBeNull();
+    if (!post) return;
+    const article = articleJsonLd(post);
+    expect(article['@type']).toBe('Article');
+    expect(article.headline).toBe(post.title);
+    expect(article.datePublished).toBe(post.publishedAt);
+    expect(article.image[0]).toBe(`${siteOrigin()}${post.cover}`);
+    expect(article.mainEntityOfPage['@id']).toBe(`${siteOrigin()}/blog/${post.slug}`);
+  });
+
+  it('직렬화는 </script> 를 태그로 닫지 못하게 이스케이프한다', () => {
+    const out = serializeJsonLd({ text: '</script><script>alert(1)</script> & \u2028' });
+    expect(out).not.toContain('</script>');
+    expect(out).toContain('\\u003c/script\\u003e');
+    expect(out).toContain('\\u0026');
+  });
+});
+
+describe('블로그 콘텐츠', () => {
+  it('초기 글 2편의 슬러그가 정해진 값과 같다', () => {
+    expect(getPostSlugs().sort()).toEqual(['language-and-emotion-peers', 'winter-vacation-elementary-prep']);
+  });
+
+  it('모든 글에 제목·설명·카테고리·대표 이미지·본문이 있다', () => {
+    for (const post of getAllPosts()) {
+      expect(post.title.length).toBeGreaterThan(5);
+      expect(post.description.length).toBeGreaterThan(20);
+      expect(post.category.length).toBeGreaterThan(0);
+      expect(post.cover.startsWith('/images/')).toBe(true);
+      const full = getPostBySlug(post.slug);
+      expect(full?.body.length).toBeGreaterThan(200);
+    }
+  });
+
+  it('금지 문구(구 번호·주차 대수·출처 없는 수치·과장 표현)가 글·기관 정보·llms.txt 에 없다', () => {
+    const forbidden = /2대|0507|010-4438|95%|92%|100%|휴게|완치|기적|골든타임/;
+    const sources: string[] = [
+      fs.readFileSync(path.join(ROOT, 'lib/site.ts'), 'utf8'),
+      fs.readFileSync(path.join(ROOT, 'public/llms.txt'), 'utf8'),
+      ...getAllPosts().map((post) => getPostBySlug(post.slug)?.body ?? ''),
+      ...getAllPosts().map((post) => `${post.title}\n${post.description}`),
+    ];
+    for (const source of sources) {
+      // lib/site.ts 주석에 적힌 "넣지 않는다" 안내 문구는 제외하고 본문만 검사한다.
+      const cleaned = source.replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
+      expect(forbidden.test(cleaned)).toBe(false);
+    }
+  });
+
+  it('확정 운영정보(전화·운영시간·주소)가 기관 정보에 그대로 있다', () => {
+    expect(INSTITUTION.phone).toBe('051-791-0512');
+    expect(INSTITUTION.address).toContain('금강로 27');
+    expect(HOURS.summary).toBe('월~금 09:00~19:00 · 토 09:00~17:00 · 일요일 정기휴무');
+  });
+});

@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-ink-900 antialiased;
+    /* 한국어는 띄어쓰기 단위로 줄을 바꾸고, 긴 영문·URL 이 있을 때만 단어 안에서 나눈다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background-color: #d3e2cb;
+    color: #2c4028;
+  }
+}
+
+@layer components {
+  /* 본문(react-markdown) 안의 체크리스트 — <input type="checkbox"> 가 든 목록만 불릿을 끄고 정렬한다 */
+  .post-body ul:has(> li > input[type='checkbox']) {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .post-body li:has(> input[type='checkbox']) {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .post-body li > input[type='checkbox'] {
+    margin-top: 0.5rem;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    accent-color: #517847;
+  }
+}

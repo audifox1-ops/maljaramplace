@@ -48,6 +48,12 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  // 네이버 서치어드바이저 소유확인 메타태그 (사이트 등록 시 발급)
+  verification: {
+    other: {
+      'naver-site-verification': '2e5bd546420bbc2149a6a08d4e7ea51bf1c31eff',
+    },
+  },
 };
 
 export const viewport: Viewport = {

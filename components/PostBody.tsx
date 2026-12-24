@@ -29,7 +29,16 @@ export function PostBody({ body }: { body: string }) {
               {children}
             </h3>
           ),
-          p: ({ children }) => <p className="my-3.5">{children}</p>,
+          // 마크다운 이미지는 문단(<p>) 안에 들어오므로, img 를 <figure>(블록 요소)로 바꾸면
+          // <p><figure>…</figure></p> 라는 잘못된 중첩이 되어 하이드레이션 오류(#418)가 난다.
+          // 이미지만 단독으로 든 문단은 <p> 를 벗겨 figure 의 여백(my-7)만 남긴다.
+          p: ({ children, node }) => {
+            const hasImage = node?.children.some(
+              (child) => child.type === 'element' && child.tagName === 'img',
+            );
+            if (hasImage) return <>{children}</>;
+            return <p className="my-3.5">{children}</p>;
+          },
           strong: ({ children }) => <strong className="font-semibold text-ink-900">{children}</strong>,
           ul: ({ children }) => <ul className="my-4 list-disc space-y-2 pl-5 marker:text-sage-500">{children}</ul>,
           ol: ({ children }) => (

@@ -33,11 +33,12 @@ describe('robots.txt', () => {
 });
 
 describe('sitemap.xml', () => {
-  it('홈·/blog·발행된 글 2편을 절대 URL 로 담는다', () => {
+  it('홈·/blog·발행된 글 3편을 절대 URL 로 담는다', () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toEqual([
       `${siteOrigin()}/`,
       `${siteOrigin()}/blog`,
+      `${siteOrigin()}/blog/school-peer-social-language`,
       `${siteOrigin()}/blog/winter-vacation-elementary-prep`,
       `${siteOrigin()}/blog/language-and-emotion-peers`,
     ]);
@@ -84,8 +85,23 @@ describe('JSON-LD 구조화 데이터', () => {
 });
 
 describe('블로그 콘텐츠', () => {
-  it('초기 글 2편의 슬러그가 정해진 값과 같다', () => {
-    expect(getPostSlugs().sort()).toEqual(['language-and-emotion-peers', 'winter-vacation-elementary-prep']);
+  it('발행된 글 3편의 슬러그가 정해진 값과 같다', () => {
+    expect(getPostSlugs().sort()).toEqual([
+      'language-and-emotion-peers',
+      'school-peer-social-language',
+      'winter-vacation-elementary-prep',
+    ]);
+  });
+
+  it('새 글에 AI 연출 이미지 고지와 다듬은 표현이 들어 있다', () => {
+    const post = getPostBySlug('school-peer-social-language');
+    expect(post).not.toBeNull();
+    if (!post) return;
+    expect(post.aiNotice).toBe(true);
+    expect(`${post.coverAlt}\n${post.body}`).toContain('이해를 돕기 위한 AI 연출 이미지입니다.');
+    expect(post.body).toContain('이번엔 네 차례야.');
+    expect(post.body).toContain('지금은 싫어. 다음에 하자.');
+    expect(post.body).toContain('아이마다 편안한 소통 방식과 적응 속도는 다릅니다.');
   });
 
   it('모든 글에 제목·설명·카테고리·대표 이미지·본문이 있다', () => {

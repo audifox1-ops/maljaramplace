@@ -33,11 +33,12 @@ describe('robots.txt', () => {
 });
 
 describe('sitemap.xml', () => {
-  it('홈·/blog·발행된 글 3편을 절대 URL 로 담는다', () => {
+  it('홈·/blog·발행된 글 4편을 절대 URL 로 담는다', () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toEqual([
       `${siteOrigin()}/`,
       `${siteOrigin()}/blog`,
+      `${siteOrigin()}/blog/late-talker-4-signs-18-36m`,
       `${siteOrigin()}/blog/school-peer-social-language`,
       `${siteOrigin()}/blog/winter-vacation-elementary-prep`,
       `${siteOrigin()}/blog/language-and-emotion-peers`,
@@ -85,12 +86,29 @@ describe('JSON-LD 구조화 데이터', () => {
 });
 
 describe('블로그 콘텐츠', () => {
-  it('발행된 글 3편의 슬러그가 정해진 값과 같다', () => {
+  it('발행된 글 4편의 슬러그가 정해진 값과 같다', () => {
     expect(getPostSlugs().sort()).toEqual([
       'language-and-emotion-peers',
+      'late-talker-4-signs-18-36m',
       'school-peer-social-language',
       'winter-vacation-elementary-prep',
     ]);
+  });
+
+  it('영유아 말늦음 글에 관찰 가이드 4가지·놀이 습관 3가지·AI 연출 이미지 고지가 들어 있다', () => {
+    const post = getPostBySlug('late-talker-4-signs-18-36m');
+    expect(post).not.toBeNull();
+    if (!post) return;
+    expect(post.aiNotice).toBe(true);
+    expect(post.category).toBe('영유아·언어발달');
+    expect(post.publishedAt).toBe('2026-12-29');
+    expect(`${post.coverAlt}\n${post.body}`).toContain('이해를 돕기 위한 AI 연출 이미지입니다.');
+    expect(post.body).toContain('## 1. 단어 수보다 먼저 볼 4가지 (관찰 기록용)');
+    expect(post.body).toContain('## 2. 집에서 바로 해볼 수 있는 3가지 놀이 습관');
+    expect(post.body).toContain('## 3. 상담을 고려해 볼 수 있는 때');
+    expect(post.body).toContain('## 자주 묻는 질문');
+    expect(post.body).toContain('## 말자람터 언어심리연구소 안내');
+    expect(post.body).toContain('![장난감 사과와 바나나를 양손에 들고 아이의 선택을 기다리는 부모 (이해를 돕기 위한 AI 연출 이미지입니다.)](/images/blog/late-talker-body.jpg)');
   });
 
   it('새 글에 AI 연출 이미지 고지와 다듬은 표현이 들어 있다', () => {

@@ -10,6 +10,7 @@ import remarkGfm from 'remark-gfm';
 const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   '/images/blog/body-1.jpg': { width: 1400, height: 1120 },
   '/images/blog/body-2.jpg': { width: 1400, height: 933 },
+  '/images/blog/late-talker-body.jpg': { width: 1200, height: 800 },
 };
 
 /** /blog/[slug] 본문 — 읽기 편한 모바일 타이포그래피로 Markdown 을 렌더링한다. */

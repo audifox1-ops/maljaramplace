@@ -46,6 +46,7 @@
 
 ## 칼럼·소식
 
+- [동래구 언어치료·그림책 | 책은 매일 읽어 주는데 아이 말은 왜 안 늘까요? '대화식 그림책 읽기' 실천법 (온천동 말자람터)](https://maljaramplace.vercel.app/blog/dialogic-picture-book-reading)
 - [동래구 언어치료·예비초등 | 한글보다 먼저 볼 '여러 단계 듣고 따르기', 새학기 전 집에서 연습하는 법 (온천동 말자람터)](https://maljaramplace.vercel.app/blog/multi-step-instructions-school-prep)
 - [동래구 언어치료·영유아 | 말이 늦은 것 같을 때, 단어 수보다 먼저 볼 4가지 (18~36개월 관찰 가이드 · 온천동 말자람터)](https://maljaramplace.vercel.app/blog/late-talker-4-signs-18-36m)
 - [동래구 언어치료·화용언어 | 학교에서 친구 관계가 걱정될 때, 쉬는 시간과 모둠 활동에서 살펴볼 4가지 (온천동 말자람터)](https://maljaramplace.vercel.app/blog/school-peer-social-language)

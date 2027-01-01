@@ -33,11 +33,12 @@ describe('robots.txt', () => {
 });
 
 describe('sitemap.xml', () => {
-  it('홈·/blog·발행된 글 5편을 절대 URL 로 담는다', () => {
+  it('홈·/blog·발행된 글 6편을 절대 URL 로 담는다', () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toEqual([
       `${siteOrigin()}/`,
       `${siteOrigin()}/blog`,
+      `${siteOrigin()}/blog/dialogic-picture-book-reading`,
       `${siteOrigin()}/blog/multi-step-instructions-school-prep`,
       `${siteOrigin()}/blog/late-talker-4-signs-18-36m`,
       `${siteOrigin()}/blog/school-peer-social-language`,
@@ -87,8 +88,9 @@ describe('JSON-LD 구조화 데이터', () => {
 });
 
 describe('블로그 콘텐츠', () => {
-  it('발행된 글 5편의 슬러그가 정해진 값과 같다', () => {
+  it('발행된 글 6편의 슬러그가 정해진 값과 같다', () => {
     expect(getPostSlugs().sort()).toEqual([
+      'dialogic-picture-book-reading',
       'language-and-emotion-peers',
       'late-talker-4-signs-18-36m',
       'multi-step-instructions-school-prep',
@@ -114,6 +116,25 @@ describe('블로그 콘텐츠', () => {
     expect(post.body).toContain('051-791-0512');
     expect(post.body).toContain('점심시간 구분 없이 연속 운영');
     expect(post.body).toContain('![원목 교구 선반 앞에서 블록을 정리하며 손가락으로 순서를 짚어 주는 부모와 아이 (이해를 돕기 위한 AI 연출 이미지입니다.)](/images/blog/multi-step-body.jpg)');
+  });
+
+  it('대화식 그림책 읽기 글에 관찰 기록 4가지·실천 습관 4가지·FAQ·확정 안내·AI 연출 이미지 고지가 들어 있다', () => {
+    const post = getPostBySlug('dialogic-picture-book-reading');
+    expect(post).not.toBeNull();
+    if (!post) return;
+    expect(post.aiNotice).toBe(true);
+    expect(post.category).toBe('영유아·언어발달');
+    expect(post.publishedAt).toBe('2026-12-31');
+    expect(post.cover).toBe('/images/blog/dialogic-reading-cover.jpg');
+    expect(`${post.coverAlt}\n${post.body}`).toContain('이해를 돕기 위한 AI 연출 이미지입니다.');
+    expect(post.body).toContain("## 1. '읽어 주기'에서 '함께 대화하기'로 — 확인해 볼 4가지 신호 (관찰 기록용)");
+    expect(post.body).toContain("## 2. 집에서 바로 해보는 '대화식 그림책 읽기' 4가지 습관 (하루 10분)");
+    expect(post.body).toContain('## 3. 상담·평가를 고려해 볼 수 있는 때');
+    expect(post.body).toContain('## 자주 묻는 질문');
+    expect(post.body).toContain('## 말자람터 언어심리연구소 안내');
+    expect(post.body).toContain('051-791-0512');
+    expect(post.body).toContain('점심시간 구분 없이 연속 운영');
+    expect(post.body).toContain('![원목 매트에 앉아 그림책을 펼쳐 두고, 아이가 엄마를 올려다보며 그림 이야기를 꺼내고 엄마가 고개를 기울여 경청하는 모습 (이해를 돕기 위한 AI 연출 이미지입니다.)](/images/blog/dialogic-reading-body.jpg)');
   });
 
   it('영유아 말늦음 글에 관찰 가이드 4가지·놀이 습관 3가지·AI 연출 이미지 고지가 들어 있다', () => {

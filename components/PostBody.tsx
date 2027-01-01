@@ -13,6 +13,7 @@ const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
   '/images/blog/late-talker-body.jpg': { width: 1200, height: 800 },
   '/images/blog/multi-step-body.jpg': { width: 1200, height: 800 },
   '/images/blog/dialogic-reading-body.jpg': { width: 1200, height: 800 },
+  '/images/blog/story-sequencing-body.jpg': { width: 1200, height: 800 },
 };
 
 /** /blog/[slug] 본문 — 읽기 편한 모바일 타이포그래피로 Markdown 을 렌더링한다. */

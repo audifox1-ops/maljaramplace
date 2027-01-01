@@ -33,11 +33,12 @@ describe('robots.txt', () => {
 });
 
 describe('sitemap.xml', () => {
-  it('홈·/blog·발행된 글 6편을 절대 URL 로 담는다', () => {
+  it('홈·/blog·발행된 글 7편을 절대 URL 로 담는다', () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toEqual([
       `${siteOrigin()}/`,
       `${siteOrigin()}/blog`,
+      `${siteOrigin()}/blog/story-sequencing-narrative`,
       `${siteOrigin()}/blog/dialogic-picture-book-reading`,
       `${siteOrigin()}/blog/multi-step-instructions-school-prep`,
       `${siteOrigin()}/blog/late-talker-4-signs-18-36m`,
@@ -88,15 +89,36 @@ describe('JSON-LD 구조화 데이터', () => {
 });
 
 describe('블로그 콘텐츠', () => {
-  it('발행된 글 6편의 슬러그가 정해진 값과 같다', () => {
+  it('발행된 글 7편의 슬러그가 정해진 값과 같다', () => {
     expect(getPostSlugs().sort()).toEqual([
       'dialogic-picture-book-reading',
       'language-and-emotion-peers',
       'late-talker-4-signs-18-36m',
       'multi-step-instructions-school-prep',
       'school-peer-social-language',
+      'story-sequencing-narrative',
       'winter-vacation-elementary-prep',
     ]);
+  });
+
+  it('이야기 순서대로 말하기 글에 관찰 기록 4가지·이야기 순서 이해·놀이 연습 4가지·FAQ·확정 안내·AI 연출 이미지 고지가 들어 있다', () => {
+    const post = getPostBySlug('story-sequencing-narrative');
+    expect(post).not.toBeNull();
+    if (!post) return;
+    expect(post.aiNotice).toBe(true);
+    expect(post.category).toBe('예비초등·읽기');
+    expect(post.publishedAt).toBe('2027-01-01');
+    expect(post.cover).toBe('/images/blog/story-sequencing-cover.jpg');
+    expect(`${post.coverAlt}\n${post.body}`).toContain('이해를 돕기 위한 AI 연출 이미지입니다.');
+    expect(post.body).toContain("## 1. 단순한 피로·흥분과 구별해 살펴볼 4가지 신호 (관찰 기록용)");
+    expect(post.body).toContain("## 2. 초등 발표·일기·독해로 이어지는 '이야기 순서' 이해");
+    expect(post.body).toContain('## 3. 겨울방학 집에서 바로 해보는 4가지 놀이 연습 (하루 10분)');
+    expect(post.body).toContain('## 4. 상담·평가를 고려해 볼 수 있는 때');
+    expect(post.body).toContain('## 자주 묻는 질문');
+    expect(post.body).toContain('## 말자람터 언어심리연구소 안내');
+    expect(post.body).toContain('051-791-0512');
+    expect(post.body).toContain('점심시간 구분 없이 연속 운영');
+    expect(post.body).toContain('![소파 앞 러그에 앉아 원목 블록과 노란 장난감 버스, 인형을 놓고 엄마와 아이가 눈을 맞추며 이야기를 재현하는 모습 (이해를 돕기 위한 AI 연출 이미지입니다.)](/images/blog/story-sequencing-body.jpg)');
   });
 
   it('여러 단계 듣고 따르기 글에 관찰 기록 4가지·놀이 연습 4가지·FAQ·확정 안내·AI 연출 이미지 고지가 들어 있다', () => {

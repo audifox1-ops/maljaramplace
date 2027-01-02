@@ -33,11 +33,12 @@ describe('robots.txt', () => {
 });
 
 describe('sitemap.xml', () => {
-  it('홈·/blog·발행된 글 7편을 절대 URL 로 담는다', () => {
+  it('홈·/blog·발행된 글 8편을 절대 URL 로 담는다', () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls).toEqual([
       `${siteOrigin()}/`,
       `${siteOrigin()}/blog`,
+      `${siteOrigin()}/blog/endless-why-questions-parent-talk`,
       `${siteOrigin()}/blog/story-sequencing-narrative`,
       `${siteOrigin()}/blog/dialogic-picture-book-reading`,
       `${siteOrigin()}/blog/multi-step-instructions-school-prep`,
@@ -89,9 +90,10 @@ describe('JSON-LD 구조화 데이터', () => {
 });
 
 describe('블로그 콘텐츠', () => {
-  it('발행된 글 7편의 슬러그가 정해진 값과 같다', () => {
+  it('발행된 글 8편의 슬러그가 정해진 값과 같다', () => {
     expect(getPostSlugs().sort()).toEqual([
       'dialogic-picture-book-reading',
+      'endless-why-questions-parent-talk',
       'language-and-emotion-peers',
       'late-talker-4-signs-18-36m',
       'multi-step-instructions-school-prep',
@@ -99,6 +101,28 @@ describe('블로그 콘텐츠', () => {
       'story-sequencing-narrative',
       'winter-vacation-elementary-prep',
     ]);
+  });
+
+
+  it('끝없는 왜 질문 글에 4가지 마음·대화 예시·관찰 포인트·하루 10분 팁·FAQ·확정 안내·AI 연출 이미지 고지가 들어 있다', () => {
+    const post = getPostBySlug('endless-why-questions-parent-talk');
+    expect(post).not.toBeNull();
+    if (!post) return;
+    expect(post.aiNotice).toBe(true);
+    expect(post.category).toBe('영유아·언어발달');
+    expect(post.publishedAt).toBe('2027-01-02');
+    expect(post.cover).toBe('/images/blog/why-questions-cover.jpg');
+    expect(`${post.coverAlt}\n${post.body}`).toContain('이해를 돕기 위한 AI 연출 이미지입니다.');
+    expect(post.body).toContain('## 1. 끝없는 "왜?" 뒤에 담긴 4가지 마음 (관찰 기록용)');
+    expect(post.body).toContain('## 2. 부모가 자주 하는 막힘 반응 vs 생각을 넓히는 대화 예시');
+    expect(post.body).toContain('## 3. 단순 호기심과 구별해 살펴볼 관찰 포인트');
+    expect(post.body).toContain("## 4. 집에서 하루 10분 '왜?' 놀이·대화 팁 4가지");
+    expect(post.body).toContain('## 5. 상담·평가를 고려해 볼 수 있는 때');
+    expect(post.body).toContain('## 자주 묻는 질문');
+    expect(post.body).toContain('## 말자람터 언어심리연구소 안내');
+    expect(post.body).toContain('051-791-0512');
+    expect(post.body).toContain('점심시간 구분 없이 연속 운영');
+    expect(post.body).toContain('![거실 원목 테이블에 돋보기와 작은 화분, 펼친 그림책과 원목 블록을 두고 엄마와 아이가 식물을 함께 살펴보며 이야기를 나누는 모습 (이해를 돕기 위한 AI 연출 이미지입니다.)](/images/blog/why-questions-body.jpg)');
   });
 
   it('이야기 순서대로 말하기 글에 관찰 기록 4가지·이야기 순서 이해·놀이 연습 4가지·FAQ·확정 안내·AI 연출 이미지 고지가 들어 있다', () => {

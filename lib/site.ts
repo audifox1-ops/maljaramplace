@@ -53,6 +53,35 @@ export const TRUST_POINTS = [
   },
 ] as const;
 
+/**
+ * 언론 보도·선정 소식 항목.
+ * url 은 기사 원문 주소가 확인된 뒤에만 채운다. 비어 있으면 화면에서 '기사 원문 보기' 버튼을 숨긴다.
+ */
+export interface PressItem {
+  outlet: string;
+  date: string;
+  title: string;
+  summary: string;
+  image?: string;
+  imageAlt?: string;
+  url?: string;
+}
+
+/** 언론 보도·선정 소식 (2026-09-04 베스트타임즈 기사 캡처에서 확인된 제목·날짜만 사용) */
+export const PRESS_ITEMS: PressItem[] = [
+  {
+    outlet: '베스트타임즈',
+    date: '2026-09-04',
+    title:
+      '말자람터 언어심리연구소, 2026 동래구 우수 언어심리센터로 선정...언어 너머 마음까지 살피는 발달 지원',
+    summary:
+      '2026 로컬어워즈 동래구 우수 언어심리센터로 선정된 소식이 베스트타임즈에 보도되었습니다. 언어·인지·심리·놀이를 함께 살피는 발달 지원을 소개합니다.',
+    image: '/images/center/director-desk.jpg',
+    imageAlt: '말자람터 언어심리연구소 상담실에서 자료를 살피는 모습',
+    url: undefined,
+  },
+];
+
 /** 고민별 체크 섹션 3개 */
 export const CONCERNS = [
   {

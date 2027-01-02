@@ -6,7 +6,7 @@ import sitemap from '../app/sitemap';
 import { getAllPosts, getPostBySlug, getPostSlugs } from '../lib/blog';
 import { articleJsonLd, faqPageJsonLd, localBusinessJsonLd, serializeJsonLd } from '../lib/seo/jsonld';
 import { siteOrigin } from '../lib/seo/site';
-import { FAQ, HOURS, INSTITUTION } from '../lib/site';
+import { FAQ, HOURS, INSTITUTION, PRESS_ITEMS } from '../lib/site';
 
 const ROOT = process.cwd();
 
@@ -240,5 +240,43 @@ describe('블로그 콘텐츠', () => {
     expect(INSTITUTION.phone).toBe('051-791-0512');
     expect(INSTITUTION.address).toContain('금강로 27');
     expect(HOURS.summary).toBe('월~금 09:00~19:00 · 토 09:00~17:00 · 일요일 정기휴무');
+  });
+});
+
+describe('언론 보도·선정 소식(PRESS_ITEMS)', () => {
+  it('베스트타임즈 보도 1건이 확인된 제목·날짜·실사진을 담고, 원문 URL 미확인 상태를 가짜 주소로 채우지 않는다', () => {
+    expect(PRESS_ITEMS).toHaveLength(1);
+    const [first] = PRESS_ITEMS;
+    expect(first.outlet).toBe('베스트타임즈');
+    expect(first.date).toBe('2026-09-04');
+    expect(first.title).toBe(
+      '말자람터 언어심리연구소, 2026 동래구 우수 언어심리센터로 선정...언어 너머 마음까지 살피는 발달 지원',
+    );
+    expect(first.summary.length).toBeGreaterThan(20);
+    expect(first.image).toBe('/images/center/director-desk.jpg');
+    expect(first.url).toBeUndefined();
+
+    for (const item of PRESS_ITEMS) {
+      expect(item.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      // url 은 값이 있을 때만 https 절대 주소여야 한다. 빈 문자열·상대 경로·추측 주소는 허용하지 않는다.
+      if (item.url !== undefined) expect(item.url).toMatch(/^https:\/\/[^\s]+$/);
+      if (item.image) expect(fs.existsSync(path.join(ROOT, 'public', item.image))).toBe(true);
+    }
+  });
+
+  it('보도 항목에 금지 문구·발행승인자 실명이 없다', () => {
+    const forbidden = /2대|0507|010-4438|95%|92%|100%|휴게|완치|기적|골든타임|김은지/;
+    const text = PRESS_ITEMS.flatMap((item) => [item.outlet, item.title, item.summary, item.imageAlt ?? ''])
+      .join('\n');
+    expect(forbidden.test(text)).toBe(false);
+  });
+
+  it('홈 히어로·보도 카드가 쓰는 실사진 2종이 public/images/center 에 있다', () => {
+    const wall = path.join(ROOT, 'public/images/center/director-wall.jpg');
+    const desk = path.join(ROOT, 'public/images/center/director-desk.jpg');
+    for (const file of [wall, desk]) {
+      expect(fs.existsSync(file)).toBe(true);
+      expect(fs.statSync(file).size).toBeGreaterThan(10_000);
+    }
   });
 });

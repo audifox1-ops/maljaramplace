@@ -23,7 +23,7 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { SiteHeader } from '@/components/SiteHeader';
 import { getLatestPosts } from '@/lib/blog';
 import { faqPageJsonLd, localBusinessJsonLd } from '@/lib/seo/jsonld';
-import { CONCERNS, HOURS, INSTITUTION, LINKS, PROGRAMS, TRUST_POINTS } from '@/lib/site';
+import { CONCERNS, HOURS, INSTITUTION, LINKS, PRESS_ITEMS, PROGRAMS, TRUST_POINTS } from '@/lib/site';
 
 const CONCERN_ICONS = [ChatIcon, BookIcon, HeartIcon];
 const PROGRAM_ICONS = [ChatIcon, SparkIcon, UsersIcon, ClipboardIcon];
@@ -94,19 +94,20 @@ export default function HomePage() {
             </div>
 
             <div className="relative">
+              {/* 실제 공간 사진(1200×628 가로형)을 16:10 프레임에 가운데 정렬로 담아 간판 글자와 원장님 얼굴이 잘리지 않게 한다. */}
               <div className="overflow-hidden rounded-xl border border-sage-100 bg-white shadow-card">
                 <Image
-                  src="/images/blog/winter-prep-cover.jpg"
-                  alt="세이지 그린 톤의 놀이·상담 공간 (AI 연출 이미지)"
+                  src="/images/center/director-wall.jpg"
+                  alt="말자람터 언어심리연구소 내부 로고 벽면과 상담 공간"
                   width={1200}
-                  height={900}
+                  height={628}
                   priority
                   sizes="(min-width: 768px) 440px, 100vw"
-                  className="h-full w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover object-center"
                 />
               </div>
               <p className="mt-2 text-right text-[11px] text-ink-500">
-                이미지는 이해를 돕기 위한 AI 연출 이미지입니다.
+                말자람터 언어심리연구소 실제 공간 사진입니다.
               </p>
             </div>
           </div>
@@ -126,6 +127,61 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* ── 언론 보도·선정 소식 ─────────────────────────────────── */}
+        <section aria-label="언론 보도·선정 소식" className="border-b border-sage-100 bg-sage-50">
+          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-14">
+            <SectionHeading eyebrow="언론 보도 · 선정 소식" title="지역 언론에 소개된 말자람터" />
+
+            <div className="mt-6 space-y-4">
+              {PRESS_ITEMS.map((item) => (
+                <article
+                  key={`${item.outlet}-${item.date}`}
+                  className="grid gap-5 rounded-xl border border-sage-100 bg-white p-5 shadow-card sm:grid-cols-[200px_1fr] sm:items-center sm:p-6"
+                >
+                  {item.image ? (
+                    <div className="overflow-hidden rounded-xl bg-cream-100">
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt ?? ''}
+                        width={1200}
+                        height={1200}
+                        sizes="(min-width: 640px) 200px, 100vw"
+                        className="aspect-square w-full object-cover object-top"
+                      />
+                    </div>
+                  ) : null}
+
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-lg bg-sage-100 px-2.5 py-1 text-[12px] font-bold text-sage-800">
+                        {item.outlet}
+                      </span>
+                      <time dateTime={item.date} className="text-[12.5px] font-medium text-ink-500">
+                        {item.date.replaceAll('-', '.')}
+                      </time>
+                    </div>
+                    <h3 className="mt-3 text-[17px] font-bold leading-snug tracking-tight text-ink-900 sm:text-[19px]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[1.75] text-ink-700">{item.summary}</p>
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-sage-200 bg-cream-50 px-4 py-2.5 text-[13.5px] font-semibold text-sage-800 transition-colors hover:bg-sage-50"
+                      >
+                        기사 원문 보기
+                        <ArrowRightIcon className="h-4 w-4" />
+                      </a>
+                    ) : null}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
